@@ -5,7 +5,7 @@ import itertools
 import math
 
 from aoc import graph, grid, intcode, ints, letter, screen
-
+from dataclasses import dataclass
 
 TARGET = "input.txt"
 
