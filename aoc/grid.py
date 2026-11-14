@@ -137,6 +137,15 @@ def materialize(
     return grid
 
 
+def find(grid, value) -> tuple[int, int] | None:
+    """Return the (x, y) of the first cell equal to value, or None if absent."""
+    for x, column in enumerate(grid):
+        for y, cell in enumerate(column):
+            if cell == value:
+                return (x, y)
+    return None
+
+
 def parse(input):
     return transpose([list(line.strip()) for line in input])
 
