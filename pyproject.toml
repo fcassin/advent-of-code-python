@@ -29,5 +29,11 @@ typeCheckingMode = "standard"
 
 exclude = ["venv", "**/__pycache__"]
 
+[tool.yapf]
+# pep8 style keeps leading arguments on the opening line and aligns the rest
+# under them, closing the bracket on the last line (no lone ")").
+based_on_style = "pep8"
+column_limit = 80
+
 [tool.ruff]
 exclude = ["venv"]
