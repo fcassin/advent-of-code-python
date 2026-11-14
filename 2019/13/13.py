@@ -1,13 +1,8 @@
-import collections
 import contextlib
-import functools
-import hashlib
-import itertools
-import math
 import sys
 import time
 
-from aoc import graph, grid, intcode, ints, letter, screen
+from aoc import grid, intcode, ints
 
 
 TARGET = "input.txt"
