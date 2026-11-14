@@ -6,7 +6,10 @@ def extract(line):
 
 
 def extract_one(line):
-    return int(re.search("-?[\\d]+", line).group(0))
+    match = re.search(r"-?\d+", line)
+    if match is None:
+        raise ValueError(f"no integer in {line!r}")
+    return int(match.group(0))
 
 
 def extract_contiguous(line):
