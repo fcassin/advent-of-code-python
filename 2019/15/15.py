@@ -64,8 +64,7 @@ def part1(input):
     start = grid.find(maze, "o")
     target = grid.find(maze, "x")
 
-    paths, _ = grid.breadth_first_search(maze,
-                                         grid.default_validity_walled_grid,
+    paths, _ = grid.breadth_first_search(maze, grid.default_validity,
                                          grid.default_directions, start, target)
 
     return len(paths[0]) - 1
@@ -77,8 +76,7 @@ def part2(input):
     start = grid.find(maze, "x")
     target = (-1, -1)
 
-    _, distances = grid.breadth_first_search(maze,
-                                             grid.default_validity_walled_grid,
+    _, distances = grid.breadth_first_search(maze, grid.default_validity,
                                              grid.default_directions, start,
                                              target)
 
