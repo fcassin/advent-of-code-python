@@ -24,6 +24,7 @@ class Signal(enum.IntEnum):
 
 
 class IntCodeVM:
+
     def __init__(self, name):
         self.name = name
         self.ip = 0
@@ -48,12 +49,14 @@ class IntCodeVM:
 
             match opcode:
                 case Op.ADD:
-                    left, right = binary_parameters(self.mem, self.ip, self.rb, modes)
+                    left, right = binary_parameters(self.mem, self.ip, self.rb,
+                                                    modes)
                     target = ternary_target(self.mem, self.ip, self.rb, modes)
                     self.mem[target] = left + right
                     self.ip = self.ip + 4
                 case Op.MUL:
-                    left, right = binary_parameters(self.mem, self.ip, self.rb, modes)
+                    left, right = binary_parameters(self.mem, self.ip, self.rb,
+                                                    modes)
                     target = ternary_target(self.mem, self.ip, self.rb, modes)
                     self.mem[target] = left * right
                     self.ip = self.ip + 4
@@ -72,19 +75,22 @@ class IntCodeVM:
                     self.outputs.append(value)
                     self.ip = self.ip + 2
                 case Op.JIT:
-                    left, right = binary_parameters(self.mem, self.ip, self.rb, modes)
+                    left, right = binary_parameters(self.mem, self.ip, self.rb,
+                                                    modes)
                     if left != 0:
                         self.ip = right
                     else:
                         self.ip = self.ip + 3
                 case Op.JIF:
-                    left, right = binary_parameters(self.mem, self.ip, self.rb, modes)
+                    left, right = binary_parameters(self.mem, self.ip, self.rb,
+                                                    modes)
                     if left == 0:
                         self.ip = right
                     else:
                         self.ip = self.ip + 3
                 case Op.SLT:
-                    left, right = binary_parameters(self.mem, self.ip, self.rb, modes)
+                    left, right = binary_parameters(self.mem, self.ip, self.rb,
+                                                    modes)
                     target = ternary_target(self.mem, self.ip, self.rb, modes)
                     if left < right:
                         self.mem[target] = 1
@@ -92,7 +98,8 @@ class IntCodeVM:
                         self.mem[target] = 0
                     self.ip = self.ip + 4
                 case Op.SEQ:
-                    left, right = binary_parameters(self.mem, self.ip, self.rb, modes)
+                    left, right = binary_parameters(self.mem, self.ip, self.rb,
+                                                    modes)
                     target = ternary_target(self.mem, self.ip, self.rb, modes)
                     if left == right:
                         self.mem[target] = 1
@@ -137,9 +144,8 @@ def unary_target(mem: list[int], ip: int, rb: int, modes: list[int]) -> int:
         return mem[ip + 1]
 
 
-def binary_parameters(
-    mem: list[int], ip: int, rb: int, modes: list[int]
-) -> tuple[int, int]:
+def binary_parameters(mem: list[int], ip: int, rb: int,
+                      modes: list[int]) -> tuple[int, int]:
     left: int = 0
     right: int = 0
 
@@ -167,9 +173,8 @@ def ternary_target(mem: list[int], ip: int, rb: int, modes: list[int]) -> int:
         return mem[ip + 3]
 
 
-def execute(
-    mem: list[int], inp: list[int] | None = None
-) -> tuple[list[int], list[int]]:
+def execute(mem: list[int],
+            inp: list[int] | None = None) -> tuple[list[int], list[int]]:
     """
     execute will spin up a VM and expect it to have enough input to go to HCF
     without being interrupted
