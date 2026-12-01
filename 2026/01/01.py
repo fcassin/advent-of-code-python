@@ -1,13 +1,8 @@
 import collections
-import functools
-import hashlib
-import itertools
-import math
 
-from aoc import graph, grid, intcode, ints, letter, screen
-from dataclasses import dataclass
+from aoc import ints
 
-TARGET = "example.txt"
+TARGET = "input.txt"
 
 
 def main():
@@ -19,16 +14,35 @@ def main():
 
 
 def part1(input):
+    values = []
     for line in input:
-        line = line.strip()
+        value = ints.extract_one(line)
+        values.append(value)
 
-        print(line)
+    counter = collections.Counter(values)
 
-    return 0
+    mult = 1
+    for element in counter.most_common(3):
+        mult = mult * int(element[0])
+
+    return mult
 
 
 def part2(input):
-    return 0
+    values = []
+    for line in input:
+        value = ints.extract_one(line)
+        values.append(value)
+
+    counter = collections.Counter(values)
+
+    mult = 1
+    keys = counter.most_common(len(counter.items()))
+    least_common = keys[-3:]
+    for element in least_common:
+        mult = mult * int(element[0])
+
+    return mult
 
 
 if __name__ == "__main__":
