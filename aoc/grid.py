@@ -23,8 +23,7 @@ def walk(point, move) -> tuple[int, int]:
 # TODO: Update depth_first_search to match changes in breadth_first_search
 # target should be switched to target_coordinate
 # A mechanism to track shortest paths should be added
-def depth_first_search(grid, valid_func, directions, starting_coordinate,
-                       target):
+def depth_first_search(grid, valid_func, directions, starting_coordinate, target):
     valid_paths = []
 
     start = [starting_coordinate]
@@ -72,8 +71,7 @@ def breadth_first_search(
             continue
 
         if memoize:
-            if current in shortest_paths and len(
-                    path) > shortest_paths[current]:
+            if current in shortest_paths and len(path) > shortest_paths[current]:
                 continue
             shortest_paths[current] = len(path) - 1
 
@@ -99,8 +97,8 @@ def breadth_first_search(
 
 
 def default_validity(map, current, next):
-    """ default_validity checks if an attempted `next` move is legal.
-    ie: it checks if it not out of bound and not a wall """
+    """default_validity checks if an attempted `next` move is legal.
+    ie: it checks if it not out of bound and not a wall"""
     _ = current  # Unused in this default implementation
     width = len(map)
     height = len(map[0])
@@ -112,8 +110,7 @@ def default_validity(map, current, next):
 
 
 def infinigrid(fill="."):
-    return collections.defaultdict(
-        lambda: collections.defaultdict(lambda: fill))
+    return collections.defaultdict(lambda: collections.defaultdict(lambda: fill))
 
 
 def materialize(
@@ -150,13 +147,13 @@ def find(grid, value) -> tuple[int, int] | None:
 
 
 def scan(grid):
-    """ For each cell in the grid that is neither a wall (#), nor empty space (.),
-        note the coordinate as a tuple and insert it into a map.
-        This assumes only one of each different symbols exists. """
+    """For each cell in the grid that is neither a wall (#), nor empty space (.),
+    note the coordinate as a tuple and insert it into a map.
+    This assumes only one of each different symbols exists."""
     found = {}
     for x, column in enumerate(grid):
         for y, cell in enumerate(column):
-            if cell != '#' and cell != '.':
+            if cell != "#" and cell != ".":
                 found[cell] = (x, y)
 
     return found
