@@ -159,6 +159,10 @@ def scan(grid):
     return found
 
 
+def inside(grid, x, y):
+    return 0 <= x < len(grid) and 0 <= y < len(grid[0])
+
+
 def parse(input):
     return transpose([list(line.strip()) for line in input])
 
