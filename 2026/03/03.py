@@ -1,11 +1,4 @@
-import collections
-import functools
-import hashlib
-import itertools
-import math
-
-from aoc import graph, grid, intcode, ints, letter, screen
-from dataclasses import dataclass
+from aoc import grid
 
 TARGET = "input.txt"
 

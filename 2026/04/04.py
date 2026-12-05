@@ -11,7 +11,7 @@ def main():
 
 
 def patterns(string, length):
-    pattern = string[: length + 1]
+    pattern = string[:length + 1]
 
     if "?" not in pattern:
         return [pattern]
@@ -28,7 +28,7 @@ def expand(line, pattern):
     while len(pattern) < len(line):
         pattern = pattern + pattern
 
-    return pattern[: len(line)]
+    return pattern[:len(line)]
 
 
 def match(line, pattern):
@@ -64,7 +64,7 @@ def has_period(line, length):
     chunks = []
 
     for index in range(0, len(line), length):
-        chunks.append(line[index : index + length])
+        chunks.append(line[index:index + length])
 
     for index in range(length):
         value = ""
