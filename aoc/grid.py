@@ -23,7 +23,8 @@ def walk(point, move) -> tuple[int, int]:
 # TODO: Update depth_first_search to match changes in breadth_first_search
 # target should be switched to target_coordinate
 # A mechanism to track shortest paths should be added
-def depth_first_search(grid, valid_func, directions, starting_coordinate, target):
+def depth_first_search(grid, valid_func, directions, starting_coordinate,
+                       target):
     valid_paths = []
 
     start = [starting_coordinate]
@@ -71,7 +72,8 @@ def breadth_first_search(
             continue
 
         if memoize:
-            if current in shortest_paths and len(path) > shortest_paths[current]:
+            if current in shortest_paths and len(
+                    path) > shortest_paths[current]:
                 continue
             shortest_paths[current] = len(path) - 1
 
@@ -110,7 +112,8 @@ def default_validity(map, current, next):
 
 
 def infinigrid(fill="."):
-    return collections.defaultdict(lambda: collections.defaultdict(lambda: fill))
+    return collections.defaultdict(
+        lambda: collections.defaultdict(lambda: fill))
 
 
 def materialize(
@@ -167,6 +170,19 @@ def parse(input):
     return transpose([list(line.strip()) for line in input])
 
 
+def flip_vertical(grid):
+    cols = len(grid)
+    rows = len(grid[0])
+
+    transposed = [[0] * rows for _ in range(cols)]
+
+    for y in range(rows):
+        for x in range(cols):
+            transposed[x][y] = grid[x][rows - 1 - y]
+
+    return transposed
+
+
 def transpose(grid):
     rows = len(grid)
     cols = len(grid[0])
@@ -178,6 +194,14 @@ def transpose(grid):
             transposed[x][y] = grid[y][x]
 
     return transposed
+
+
+def rotate_clockwise(grid):
+    return transpose(flip_vertical(grid))
+
+
+def rotate_counterclockwise(grid):
+    return flip_vertical(transpose(grid))
 
 
 def display(grid):
