@@ -1,5 +1,3 @@
-import collections
-
 from aoc import grid
 
 TARGET = "input.txt"
@@ -31,20 +29,6 @@ def main():
 
     with open(TARGET, "r") as input_file:
         print(part2(input_file.readlines()))
-
-
-def fill(board):
-    changes = 0
-
-    for x, col in enumerate(board):
-        for y, val in enumerate(col):
-            possibilities = possible_shapes(board, (x, y))
-
-            if len(possibilities) == 1:
-                changes = changes + 1
-                board[x][y] = possibilities[0]
-
-    return changes
 
 
 def cost(board):
@@ -124,9 +108,9 @@ def single_loop(board):
     return closed and len(path) == len(traces)
 
 
-def has_closed_loop(board):
+def has_closed_loop(board, points):
     visited = set()
-    for point in traces_of(board):
+    for point in points:
         if point in visited:
             continue
 
@@ -136,6 +120,17 @@ def has_closed_loop(board):
         visited.update(path)
 
     return False
+
+
+def neighbours(board, point):
+    for direction in grid.DIRS:
+        neighbour = grid.walk(point, direction)
+        if grid.inside(board, neighbour):
+            yield neighbour
+
+
+def every_point(board):
+    return [(x, y) for x in range(len(board)) for y in range(len(board[0]))]
 
 
 def possible_shapes(board, point):
@@ -162,33 +157,59 @@ def branch(board):
                 for possibility in possibilities:
                     new = [col[:] for col in board]
                     new[x][y] = possibility
-                    boards.append(new)
+                    boards.append((new, (x, y)))
 
                 return boards
     return []
 
 
-def infer(board):
-    while fill(board) > 0:
-        pass
+def infer(board, points):
+    queue = [point for point in points if grid.get(board, point) == '.']
+    pending = set(queue)
+    placed = []
+    while queue:
+        point = queue.pop()
+        pending.discard(point)
+
+        shapes = possible_shapes(board, point)
+        if not shapes:
+            return None
+        if len(shapes) > 1:
+            continue
+
+        board[point[0]][point[1]] = shapes[0]
+        placed.append(point)
+        for neighbour in neighbours(board, point):
+            if grid.get(board, neighbour) == '.' and neighbour not in pending:
+                queue.append(neighbour)
+                pending.add(neighbour)
+
+    return placed
 
 
 def part1(lines):
     board = grid.parse(lines)
-    infer(board)
+    infer(board, every_point(board))
     return cost(board)
 
 
 def part2(lines):
     board = grid.parse(lines)
 
-    boards = [board]
+    boards = [(board, None)]
     while len(boards) > 0:
-        board = boards.pop()
+        board, chosen = boards.pop()
 
-        infer(board)
+        if chosen is None:
+            placed = infer(board, every_point(board))
+        else:
+            placed = infer(board, list(neighbours(board, chosen)))
+        if placed is None:
+            continue
 
-        if any('.' in col for col in board) and has_closed_loop(board):
+        new_tiles = traces_of(board) if chosen is None else [chosen] + placed
+        if any('.' in col
+               for col in board) and has_closed_loop(board, new_tiles):
             continue
 
         alternatives = branch(board)
