@@ -7,7 +7,7 @@ from dataclasses import dataclass
 
 from aoc import graph, grid, intcode, ints, letter, screen
 
-TARGET = "input.txt"
+TARGET = "example.txt"
 
 
 def main():
@@ -18,8 +18,8 @@ def main():
         print(part2(input_file.readlines()))
 
 
-def part1(input):
-    for line in input:
+def part1(lines):
+    for line in lines:
         line = line.strip()
 
         print(line)
@@ -27,7 +27,7 @@ def part1(input):
     return 0
 
 
-def part2(input):
+def part2(lines):
     return 0
 
 

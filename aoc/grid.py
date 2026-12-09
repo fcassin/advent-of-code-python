@@ -20,6 +20,11 @@ def walk(point, move) -> tuple[int, int]:
     return (point[0] + move[0], point[1] + move[1])
 
 
+# TODO: Make a class and bind some methods to it
+def get(grid, point):
+    return grid[point[0]][point[1]]
+
+
 # TODO: Update depth_first_search to match changes in breadth_first_search
 # target should be switched to target_coordinate
 # A mechanism to track shortest paths should be added
@@ -162,8 +167,8 @@ def scan(grid):
     return found
 
 
-def inside(grid, x, y):
-    return 0 <= x < len(grid) and 0 <= y < len(grid[0])
+def inside(grid, point):
+    return 0 <= point[0] < len(grid) and 0 <= point[1] < len(grid[0])
 
 
 def parse(input):

@@ -138,7 +138,7 @@ def verify(puzzle):
 
     for light, (x, y) in TARGETS.items():
         local_x, local_y = x - vector[0], y - vector[1]
-        if not grid.inside(puzzle, local_x, local_y):
+        if not grid.inside(puzzle, (local_x, local_y)):
             return False, vector
         if puzzle[local_x][local_y] != light:
             return False, vector

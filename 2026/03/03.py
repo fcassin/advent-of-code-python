@@ -36,7 +36,7 @@ def part1(input):
 
 
 def tree(forest, x, y):
-    if not grid.inside(forest, x, y):
+    if not grid.inside(forest, (x, y)):
         return False
 
     return forest[x][y] == "#"
