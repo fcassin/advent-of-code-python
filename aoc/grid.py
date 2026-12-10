@@ -154,6 +154,15 @@ def find(grid, value) -> tuple[int, int] | None:
     return None
 
 
+def find_all(grid, value) -> list[tuple[int, int]]:
+    values = []
+    for x, column in enumerate(grid):
+        for y, cell in enumerate(column):
+            if cell == value:
+                values.append((x, y))
+    return values
+
+
 def scan(grid):
     """For each cell in the grid that is neither a wall (#), nor empty space (.),
     note the coordinate as a tuple and insert it into a map.
