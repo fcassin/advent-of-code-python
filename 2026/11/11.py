@@ -1,11 +1,4 @@
-import collections
-import functools
-import hashlib
-import itertools
-import math
 from dataclasses import dataclass
-
-from aoc import graph, grid, intcode, ints, letter, screen
 
 TARGET = "input.txt"
 
@@ -40,32 +33,18 @@ def part1(lines):
     return acc
 
 
-def add_range(minimum, maximum, variable):
-    minimum = minimum - int(variable)
-    maximum = maximum - int(variable)
-
-    return minimum, maximum
-
-
-def minus_range(minimum, maximum, variable):
-    minimum = int(variable) - minimum
-    maximum = int(variable) - maximum
-
-    return maximum, minimum
-
-
 @dataclass(frozen=True, order=True)
 class Range:
     min: int = 0
     max: int = 0
 
-    def plus(self, var):
+    def undo_plus(self, var):
         min = self.min - var
         max = self.max - var
 
         return Range(min, max)
 
-    def minus(self, var):
+    def undo_minus(self, var):
         min = var - self.min
         max = var - self.max
 
@@ -76,9 +55,9 @@ class Range:
 
     def overlap(self, r: Range):
         if self.max + 1 >= r.min:
-            return True, Range(self.min, r.max)
+            return Range(self.min, r.max)
 
-        return False, None
+        return None
 
 
 def part2(lines):
@@ -108,9 +87,9 @@ def part2(lines):
             # Undo step
             undone = None
             if split[3] == "+":
-                undone = r.plus(int(split[4]))
+                undone = r.undo_plus(int(split[4]))
             else:
-                undone = r.minus(int(split[2]))
+                undone = r.undo_minus(int(split[2]))
 
             if "if" not in split:
                 next.append(undone)
@@ -121,44 +100,35 @@ def part2(lines):
 
             if op == ">":
                 # applied
-                if undone.max > pivot:
-                    if undone.min <= pivot:
-                        next.append(Range(pivot + 1, undone.max))
-                    else:
-                        next.append(undone)
+                potential = Range(max(undone.min, pivot + 1), undone.max)
+                if potential.min <= potential.max:
+                    next.append(potential)
 
                 # unapplied
-                if r.min <= pivot:
-                    if r.max > pivot:
-                        next.append(Range(r.min, pivot))
-                    else:
-                        next.append(r)
+                potential = Range(r.min, min(pivot, r.max))
+                if potential.min <= potential.max:
+                    next.append(potential)
 
             else:
                 # applied
-                if undone.min < pivot:
-                    if undone.max >= pivot:
-                        next.append(Range(undone.min, pivot - 1))
-                    else:
-                        next.append(undone)
+                potential = Range(undone.min, min(pivot - 1, undone.max))
+                if potential.min <= potential.max:
+                    next.append(potential)
 
                 # unapplied
-                if r.max >= pivot:
-                    if r.min < pivot:
-                        next.append(Range(pivot, r.max))
-                    else:
-                        next.append(r)
+                potential = Range(max(r.min, pivot), r.max)
+                if potential.min <= potential.max:
+                    next.append(potential)
 
         # Sort resulting `next`
         next = sorted(next)
         # Simplify overlapping ranges
-        if len(next) > 1:
+        if next:
             simplified = []
             current = next[0]
             for i in range(1, len(next)):
-                assert isinstance(current, Range)
-                overlap, new = current.overlap(next[i])
-                if overlap:
+                new = current.overlap(next[i])
+                if new:
                     current = new
                 else:
                     simplified.append(current)
@@ -169,10 +139,7 @@ def part2(lines):
 
         ranges = next
 
-    acc = 0
-    for r in ranges:
-        acc = acc + len(r)
-    return acc
+    return sum(len(r) for r in ranges)
 
 
 if __name__ == "__main__":
