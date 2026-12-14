@@ -6,6 +6,7 @@ import png
 
 # RIGHT, DOWN, LEFT, UP
 DIRS = [(1, 0), (0, 1), (-1, 0), (0, -1)]
+CARDINALS = ['E', 'S', 'W', 'N']
 
 
 def default_directions(path):
@@ -201,7 +202,7 @@ def transpose(grid):
     rows = len(grid)
     cols = len(grid[0])
 
-    transposed = [[0] * rows for _ in range(cols)]
+    transposed = [['.'] * rows for _ in range(cols)]
 
     for y in range(rows):
         for x in range(cols):
